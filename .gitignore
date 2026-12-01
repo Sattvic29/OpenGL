@@ -1,0 +1,20 @@
+# ignore everything
+*
+# but still look inside folders
+!*/
+# keep .c files
+!*.c
+# keep photos
+!*.png
+!*.jpg
+!*.jpeg
+!*.gif
+!*.bmp
+!*.webp
+# keep videos
+!*.mp4
+!*.mkv
+!*.mov
+!*.avi
+!*.wmv
+!*.webm

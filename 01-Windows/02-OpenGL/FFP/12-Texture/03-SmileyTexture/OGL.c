@@ -443,16 +443,17 @@ void update(void)
 void uninitialize(void)
 {
 	//code
-	if (textureSmiley)
-	{
-		glDeleteTextures(1, &textureSmiley);
-		textureSmiley = 0;
-	}
 
 	//1st check the current context and if it is then make it uncurrent
 	if (wglGetCurrentContext() == ghrc)
 	{
 		wglMakeCurrent(NULL, NULL);
+	}
+
+	if (textureSmiley)
+	{
+		glDeleteTextures(1, &textureSmiley);
+		textureSmiley = 0;
 	}
 
 	//now destroy the rendering context

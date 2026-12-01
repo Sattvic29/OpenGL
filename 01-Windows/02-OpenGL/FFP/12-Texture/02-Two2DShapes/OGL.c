@@ -586,6 +586,13 @@ void uninitialize(void)
 {
 	//code
 
+	//if exitting in full screen 1st restore and then proecced.
+	if (bFullscreen == TRUE)
+	{
+		toggleFullscreen();
+		bFullscreen = FALSE;
+	}
+
 	if (texture_kundali)
 	{
 		glDeleteTextures(1, &texture_kundali);
@@ -596,13 +603,6 @@ void uninitialize(void)
 	{
 		glDeleteTextures(1, &texture_stone);
 		texture_stone = 0;
-	}
-
-	//if exitting in full screen 1st restore and then proecced.
-	if (bFullscreen == TRUE)
-	{
-		toggleFullscreen();
-		bFullscreen = FALSE;
 	}
 
 	//1st check the current context and if it is then make it uncurrent

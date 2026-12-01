@@ -463,17 +463,17 @@ void uninitialize(void)
 {
 	//code
 
-	if (texture_checkerboard)
-	{
-		glDeleteTextures(1, &texture_checkerboard);
-		texture_checkerboard = 0;
-	}
-
 	//if exitting in full screen 1st restore and then proecced.
 	if (bFullscreen == TRUE)
 	{
 		toggleFullscreen();
 		bFullscreen = FALSE;
+	}
+
+	if (texture_checkerboard)
+	{
+		glDeleteTextures(1, &texture_checkerboard);
+		texture_checkerboard = 0;
 	}
 
 	//1st check the current context and if it is then make it uncurrent

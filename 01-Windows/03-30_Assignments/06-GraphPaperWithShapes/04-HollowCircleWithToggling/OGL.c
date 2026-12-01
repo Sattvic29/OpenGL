@@ -16,6 +16,7 @@
 //Macros
 #define WIN_WIDTH 800
 #define WIN_HEIGHT 600
+#define PI 3.14159265359
 
 // global function declarations
 LRESULT CALLBACK WndProc(HWND, UINT, WPARAM, LPARAM);
@@ -30,6 +31,7 @@ WINDOWPLACEMENT wpPrev;
 FILE* gpFile = NULL;
 BOOL bActiveWindow = FALSE;
 BOOL bEscapeKeyIsPressed = FALSE;
+BOOL bCircleAsPoints = FALSE;
 
 // entry point function
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpszCmdLine, int iCmdShow)
@@ -205,6 +207,10 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 				toggleFullscreen();
 				bFullscreen = FALSE;
 			}
+			break;
+		case 't':
+		case 'T':
+			bCircleAsPoints = !bCircleAsPoints;
 			break;
 		default:
 			break;
@@ -411,16 +417,25 @@ void render(void)
 	//Hollow Circle
 	glColor3f(1.0f, 1.0f, 0.0f);
 
-	//Line width
-	glLineWidth(1.0f);
-
-	glBegin(GL_LINE_LOOP);
+	if (bCircleAsPoints == TRUE)
+	{
+		glPointSize(2.0f);
+		glBegin(GL_POINTS);
+	}
+	else
+	{
+		glLineWidth(1.0f);
+		glBegin(GL_LINE_LOOP);
+	}
 
 	for (int i = 0; i <= 360; i++)
 	{
-		float angle = i * 3.14f / 180.0f;
+		float angle = (0.0f + i) * PI / 180.0f;
 
-		glVertex3f(cosf(angle), sinf(angle), 0.0f);
+		float x = 1.0f * cos(angle);
+		float y = 1.0f * sin(angle);
+
+		glVertex3f(x, y, 0.0f);
 	}
 
 	glEnd();
